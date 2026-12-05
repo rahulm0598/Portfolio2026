@@ -99,14 +99,20 @@ ScrollTrigger.create({
 const hamburger = document.getElementById('hamburger');
 const mobMenu   = document.getElementById('mobMenu');
 if (hamburger) {
+  const setMenu = open => {
+    hamburger.classList.toggle('open', open);
+    mobMenu.classList.toggle('open', open);
+    // Freeze the page underneath: without this the overlay scrolls the
+    // content behind it and closing drops you somewhere unexpected.
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) lenis.stop(); else lenis.start();
+  };
   hamburger.addEventListener('click', () => {
-    hamburger.classList.toggle('open');
-    mobMenu.classList.toggle('open');
+    setMenu(!mobMenu.classList.contains('open'));
   });
   mobMenu.querySelectorAll('.mob-menu-link').forEach(link => {
     link.addEventListener('click', () => {
-      hamburger.classList.remove('open');
-      mobMenu.classList.remove('open');
+      setMenu(false);
     });
   });
 }
@@ -679,4 +685,100 @@ gsap.from('.footer-grid > *', {
       submitBtn.querySelector('.cf-submit-label').textContent = 'Send message →';
     }
   });
+})();
+
+/* ================================================================
+   RAG CARD — SCRIPTED DEMO
+   ----------------------------------------------------------------
+   Keyword-matched, pre-written answers. No model, no network call,
+   nothing a visitor can run up a bill on. The retrieval diagram is
+   used as the "thinking" state so the architecture gets shown on
+   every reply.
+   ================================================================ */
+(() => {
+  const chat  = document.getElementById('ragChat');
+  const log   = document.getElementById('ragLog');
+  const form  = document.getElementById('ragForm');
+  const field = document.getElementById('ragQ');
+  const chips = document.getElementById('ragChips');
+  const flow  = document.getElementById('ragFlow');
+  if (!chat || !log || !form || !field || !chips || !flow) return;
+
+  // First match wins, so order matters: narrower patterns first.
+  const SCRIPT = [
+    { re: /\b(stack|tech|built|build|tools?|language)\b/,
+      a: 'Python for the pipeline, Pinecone for vectors, GPT-4 for generation.' },
+    { re: /\b(pinecone|vector|embedding|index)\b/,
+      a: 'Documents are chunked, embedded, and stored in Pinecone. A query is embedded the same way, then matched by cosine similarity.' },
+    { re: /\b(chunk|split|token)\b/,
+      a: 'Documents are split into overlapping chunks before embedding, so an answer never gets cut in half at a boundary.' },
+    { re: /\b(model|gpt|llm|openai)\b/,
+      a: 'GPT-4 does the generation. It only sees the retrieved passages, never the whole corpus.' },
+    { re: /\b(hallucinat|accurate|accuracy|wrong|trust|source)\b/,
+      a: 'That is the point of retrieval: the model answers from passages it was handed, so claims trace back to a document instead of to its training data.' },
+    { re: /\b(how|what|explain|work|rag)\b/,
+      a: 'Retrieve first, generate second. The question is embedded, the closest passages come back from the vector store, and only those go to the model.' },
+    { re: /\b(slow|fast|speed|latency|performance)\b/,
+      a: 'Retrieval is the cheap part — milliseconds. Generation dominates the latency.' },
+    { re: /\b(demo|live|try|url|link|github|code|repo)\b/,
+      a: 'No public demo for this one — it runs against private documents. The other projects on this page are live.' },
+    { re: /\b(hire|hiring|available|job|work with|contact|email)\b/,
+      a: 'Rahul is open to full-time roles. The contact form is at the bottom of this page.' },
+  ];
+  const FALLBACK = 'This is a scripted demo, so I only know this project. Try asking about the stack, the vector store, chunking, or accuracy.';
+  const STARTERS = ['How does RAG work?', 'What stack?', 'Why not hallucinate?'];
+
+  let busy = false;
+
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+
+  const say = (who, text) => {
+    const el = document.createElement('div');
+    el.className = 'rc-msg rc-msg-' + who;
+    el.textContent = text;
+    log.appendChild(el);
+    scroll();
+  };
+
+  const answerFor = q => {
+    const t = q.toLowerCase();
+    const hit = SCRIPT.find(r => r.re.test(t));
+    return hit ? hit.a : FALLBACK;
+  };
+
+  const ask = q => {
+    if (busy) return;
+    const text = q.trim();
+    if (!text) return;
+    busy = true;
+    chips.hidden = true;
+    say('you', text);
+    field.value = '';
+
+    // Play the retrieval diagram, then answer.
+    flow.classList.remove('is-running');
+    void flow.offsetWidth;               // restart the packet animation
+    flow.classList.add('is-running');
+    setTimeout(() => {
+      flow.classList.remove('is-running');
+      say('bot', answerFor(text));
+      busy = false;
+    }, 1700);
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    ask(field.value);
+  });
+
+  STARTERS.forEach(s => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'rc-chip';
+    b.textContent = s;
+    b.addEventListener('click', () => ask(s));
+    chips.appendChild(b);
+  });
+
+  say('bot', 'Ask me about this project — the pipeline, the vector store, how it avoids making things up.');
 })();

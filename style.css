@@ -2807,3 +2807,306 @@ summary:focus-visible {
   white-space: nowrap;
   border: 0;
 }
+
+/* ── Scroll cue ──────────────────────────────────────────────
+   On desktop the bare circle is enough: a cursor and a tall viewport make
+   scrolling obvious. On a phone the 40px circle tucked in the corner was
+   easy to miss, so it becomes a labelled pill, centred, over a blur so it
+   stays readable against whichever part of the photo sits behind it.
+
+   Centred with auto margins, not translateX: arrowBob owns `transform`,
+   and under prefers-reduced-motion the animation is dropped entirely —
+   centring must not disappear with it. */
+.hero-arrow-label { display: none; }
+
+@media (max-width: 768px) {
+  .hero-arrow {
+    bottom: calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
+    height: auto;
+    gap: var(--s-2);
+    padding: 10px var(--s-5);
+    border-radius: var(--r-pill);
+    background: rgba(0, 0, 0, .45);
+    border-color: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  .hero-arrow svg { width: 14px; height: 14px; }
+
+  .hero-arrow-label {
+    display: inline;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arrow { animation: none; }
+}
+
+/* ── Mobile menu: page freeze ────────────────────────────────────────────
+   Paired with setMenu() in main.js, which also stops Lenis. */
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ── Scroll cue ──────────────────────────────────────────────
+   On desktop the bare circle is enough: a cursor and a tall viewport make
+   scrolling obvious. On a phone the 40px circle tucked in the corner was
+   easy to miss, so it becomes a labelled pill, centred, over a blur so it
+   stays readable against whichever part of the photo sits behind it.
+
+   Centred with auto margins, not translateX: arrowBob owns `transform`,
+   and under prefers-reduced-motion the animation is dropped entirely —
+   centring must not disappear with it. */
+.hero-arrow-label { display: none; }
+
+@media (max-width: 768px) {
+  .hero-arrow {
+    bottom: calc(var(--s-6) + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: fit-content;
+    height: auto;
+    gap: var(--s-2);
+    padding: 10px var(--s-5);
+    border-radius: var(--r-pill);
+    background: rgba(0, 0, 0, .45);
+    border-color: rgba(255, 255, 255, .22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  .hero-arrow svg { width: 14px; height: 14px; }
+
+  .hero-arrow-label {
+    display: inline;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-arrow { animation: none; }
+}
+
+/* ── Mobile menu: page freeze ────────────────────────────────────────────
+   Paired with setMenu() in main.js, which also stops Lenis. */
+html.menu-open,
+html.menu-open body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ── RAG card: scripted interactive demo ─────────────────────────────────
+   The visitor types, a keyword match picks a pre-written answer, and the
+   retrieval diagram plays as the "thinking" state before the reply lands.
+   There is no model and no network call behind it. */
+.wc-flow-card { overflow: hidden; }
+
+.work-card .wc-media.wc-flow-card { height: 300px; }
+
+.rag-chat {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  padding-top: var(--s-7);
+}
+
+.rc-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+
+.rc-log::-webkit-scrollbar { width: 4px; }
+.rc-log::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .22);
+  border-radius: 2px;
+}
+
+.rc-msg {
+  max-width: 86%;
+  padding: 7px 11px;
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+  border-radius: 14px;
+  animation: rcIn .28s ease-out both;
+}
+
+.rc-msg-you {
+  align-self: flex-end;
+  background: var(--pink);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.rc-msg-bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, .1);
+  border: 1px solid rgba(255, 255, 255, .16);
+  color: rgba(255, 255, 255, .95);
+  border-bottom-left-radius: 4px;
+}
+
+@keyframes rcIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.rc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* display:flex above would otherwise beat the hidden attribute */
+.rc-chips[hidden] { display: none; }
+
+.rc-chip {
+  padding: 4px 10px;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, .85);
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.rc-chip:hover {
+  background: rgba(255, 30, 130, .2);
+  border-color: var(--pink);
+}
+
+.rc-input {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 5px 5px 5px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, .38);
+  border: 1px solid rgba(255, 255, 255, .16);
+}
+
+.rc-field {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font: inherit;
+  font-size: var(--fs-sm);
+}
+
+.rc-field::placeholder { color: rgba(255, 255, 255, .42); }
+
+.rc-send {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .15s;
+}
+
+.rc-send:active { transform: scale(.88); }
+
+/* ── the retrieval diagram, shown while the demo is "thinking" ── */
+.rag-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: var(--s-3);
+  z-index: 3;
+  background: rgba(10, 2, 6, .88);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
+}
+
+.rag-flow.is-running {
+  opacity: 1;
+  visibility: visible;
+}
+
+.rag-node rect,
+rect.rag-node {
+  fill: rgba(0, 0, 0, .28);
+  stroke: rgba(255, 255, 255, .28);
+  stroke-width: 1.5;
+}
+
+rect.rag-node-out {
+  fill: rgba(255, 30, 130, .22);
+  stroke: var(--pink);
+}
+
+.rag-label text {
+  fill: rgba(255, 255, 255, .92);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  letter-spacing: .01em;
+}
+
+.rag-dot {
+  fill: var(--pink);
+  filter: drop-shadow(0 0 6px rgba(255, 30, 130, .9));
+  offset-path: path('M68,49 H332 V137 H68');
+  offset-rotate: 0deg;
+  opacity: 0;
+}
+
+.rag-flow.is-running .rag-dot {
+  animation: ragPacket 1.5s linear;
+}
+
+@keyframes ragPacket {
+  0%        { offset-distance: 0%;   opacity: 1; }
+  92%       { offset-distance: 100%; opacity: 1; }
+  100%      { offset-distance: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-msg { animation: none; }
+  .rag-flow, .rag-flow.is-running { transition: none; }
+  .rag-flow.is-running .rag-dot { animation: none; opacity: 1; }
+}
