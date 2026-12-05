@@ -195,75 +195,90 @@
   </section>
 
   <!-- ═══════════════════════════
-       SKILLS MARQUEE
+       SKILLS — static category grid
   ═══════════════════════════ -->
   <section class="skills-section" id="skills">
-    <div class="skills-header">
+    <div class="section-head">
       <span class="section-label">Tech Stack</span>
-      <h2 class="section-title">Skills & Tools</h2>
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <p class="section-lede">The stack I reach for day to day — grouped by where it sits in the system.</p>
     </div>
 
-    <div class="marquee-row">
-      <div class="marquee-inner">
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt=""><span>Python</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/angular/dd0031" alt=""><span>Angular</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/nodedotjs/339933" alt=""><span>Node.js</span>
-        </div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/nestjs/e0234e" alt=""><span>NestJS</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt=""><span>MongoDB</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt=""><span>PostgreSQL</span>
-        </div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/rabbitmq/ff6600" alt=""><span>RabbitMQ</span>
-        </div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/docker/2496ed" alt=""><span>Docker</span></div>
-        <!-- dup -->
-        <div class="marquee-dupe">
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt=""><span>Python</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/angular/dd0031" alt=""><span>Angular</span>
-          </div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/nodedotjs/339933" alt=""><span>Node.js</span>
-          </div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/nestjs/e0234e" alt=""><span>NestJS</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt=""><span>MongoDB</span>
-          </div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/postgresql/4169e1"
-              alt=""><span>PostgreSQL</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/rabbitmq/ff6600" alt=""><span>RabbitMQ</span>
-          </div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/docker/2496ed" alt=""><span>Docker</span></div>
-        </div>
-      </div>
-    </div>
+    <div class="skills-grid">
 
-    <div class="marquee-row reverse">
-      <div class="marquee-inner">
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/kubernetes/326ce5" alt=""><span>Kubernetes</span>
-        </div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/githubactions/2088ff" alt=""><span>CI / CD</span>
-        </div>
-        <div class="skill-pill pill-pink"><span class="pill-emoji">🧠</span><span>RAG Pipeline</span></div>
-        <div class="skill-pill pill-pink"><span class="pill-emoji">⚡</span><span>Vector DB</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/postgresql/4169e1" alt=""><span>PostgreSQL</span>
-        </div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/nestjs/e0234e" alt=""><span>NestJS</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/angular/dd0031" alt=""><span>Angular</span></div>
-        <div class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt=""><span>Python</span></div>
-        <!-- dup -->
-        <div class="marquee-dupe">
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/kubernetes/326ce5"
-              alt=""><span>Kubernetes</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/githubactions/2088ff" alt=""><span>CI /
-              CD</span></div>
-          <div class="skill-pill pill-pink"><span class="pill-emoji">🧠</span><span>RAG Pipeline</span></div>
-          <div class="skill-pill pill-pink"><span class="pill-emoji">⚡</span><span>Vector DB</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/postgresql/4169e1"
-              alt=""><span>PostgreSQL</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/nestjs/e0234e" alt=""><span>NestJS</span></div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/angular/dd0031" alt=""><span>Angular</span>
-          </div>
-          <div class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt=""><span>Python</span></div>
-        </div>
-      </div>
+      <article class="skill-group">
+        <header class="sg-head">
+          <span class="sg-index">01</span>
+          <h3 class="sg-title">Backend</h3>
+        </header>
+        <p class="sg-desc">APIs, services and the message plumbing between them.</p>
+        <ul class="sg-list">
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/python/3776ab" alt=""><span>Python</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/nodedotjs/339933" alt=""><span>Node.js</span>
+          </li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/nestjs/e0234e" alt=""><span>NestJS</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/express/ffffff" alt=""><span>Express</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/rabbitmq/ff6600" alt=""><span>RabbitMQ</span>
+          </li>
+          <li class="skill-pill skill-pill--text"><span>REST APIs</span></li>
+          <li class="skill-pill skill-pill--text"><span>WebSockets</span></li>
+        </ul>
+      </article>
+
+      <article class="skill-group">
+        <header class="sg-head">
+          <span class="sg-index">02</span>
+          <h3 class="sg-title">Frontend</h3>
+        </header>
+        <p class="sg-desc">Interfaces that stay fast once real data lands in them.</p>
+        <ul class="sg-list">
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/angular/dd0031" alt=""><span>Angular</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/typescript/3178c6"
+              alt=""><span>TypeScript</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/javascript/f7df1e"
+              alt=""><span>JavaScript</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/reactivex/b7178c" alt=""><span>RxJS</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/css/663399" alt=""><span>CSS</span></li>
+          <li class="skill-pill skill-pill--text"><span>Responsive UI</span></li>
+        </ul>
+      </article>
+
+      <article class="skill-group">
+        <header class="sg-head">
+          <span class="sg-index">03</span>
+          <h3 class="sg-title">AI &amp; Data</h3>
+        </header>
+        <p class="sg-desc">Retrieval pipelines and the stores that feed them.</p>
+        <ul class="sg-list">
+          <li class="skill-pill skill-pill--accent"><span class="pill-emoji">🧠</span><span>RAG Pipelines</span></li>
+          <li class="skill-pill skill-pill--accent"><span class="pill-emoji">⚡</span><span>Vector DB</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/pinecone/000000" alt=""><span>Pinecone</span>
+          </li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/postgresql/4169e1"
+              alt=""><span>PostgreSQL</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/mongodb/47a248" alt=""><span>MongoDB</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/redis/ff4438" alt=""><span>Redis</span></li>
+        </ul>
+      </article>
+
+      <article class="skill-group">
+        <header class="sg-head">
+          <span class="sg-index">04</span>
+          <h3 class="sg-title">Infrastructure</h3>
+        </header>
+        <p class="sg-desc">Getting it built, shipped and kept alive in production.</p>
+        <ul class="sg-list">
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/docker/2496ed" alt=""><span>Docker</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/kubernetes/326ce5"
+              alt=""><span>Kubernetes</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/githubactions/2088ff" alt=""><span>GitHub
+                Actions</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/helm/0f1689" alt=""><span>Helm</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/googlecloud/4285f4" alt=""><span>GCP</span></li>
+          <li class="skill-pill"><img src="https://cdn.simpleicons.org/git/f05032" alt=""><span>Git</span></li>
+        </ul>
+      </article>
+
     </div>
   </section>
 

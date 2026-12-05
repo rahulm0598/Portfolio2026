@@ -20,15 +20,19 @@ gsap.ticker.add(() => {
   cursorEl.style.transform = `translate3d(${mouseX}px,${mouseY}px,0) translate(-50%,-50%)`;
   followerEl.style.transform = `translate3d(${follX}px,${follY}px,0) translate(-50%,-50%)`;
 });
-document.querySelectorAll('a,button,summary,.skill-pill,.work-end-link').forEach(el => {
+document.querySelectorAll('a,button,summary,input,textarea,.skill-pill,.work-end-link').forEach(el => {
   el.addEventListener('mouseenter', () => { cursorEl.classList.add('hover'); followerEl.classList.add('hover'); });
   el.addEventListener('mouseleave', () => { cursorEl.classList.remove('hover'); followerEl.classList.remove('hover'); });
 });
 
 /* ── Lenis smooth scroll ────────────────────────────────────── */
 const lenis = new Lenis({
-  duration: 1.4,
-  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+  /* 1.4 felt like lag rather than smoothness. 1.0 still glides but the
+     page starts moving the moment the wheel does. */
+  duration: 1.0,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  wheelMultiplier: 1,
+  touchMultiplier: 1.6,
 });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(time => lenis.raf(time * 1000));
@@ -313,32 +317,18 @@ mm.add("(min-width: 769px)", () => {
         trigger: hSection,
         start: 'top top',
         end: () => '+=' + (track.scrollWidth - window.innerWidth + 80),
-        scrub: 1.2, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        scrub: 0.6, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       }
     });
   }
 });
 
 /* ================================================================
-   SCROLL-VELOCITY SKEW — content leans with scroll speed (desktop)
+   SCROLL-VELOCITY SKEW — removed.
+   skewY on .testimonials-grid / .skills-grid forced a layout + repaint
+   of those whole subtrees on every scroll frame. It was the second
+   biggest cost after the hero image, and purely decorative.
    ================================================================ */
-mm.add("(min-width: 769px)", () => {
-  const setters = [...document.querySelectorAll('.marquee-row, .testimonials-grid')]
-    .map(el => gsap.quickSetter(el, 'skewY', 'deg'));
-  const proxy = { skew: 0 };
-  const clamp = gsap.utils.clamp(-5, 5);
-  const apply = () => setters.forEach(set => set(proxy.skew));
-  const st = ScrollTrigger.create({
-    onUpdate(self) {
-      const skew = clamp(self.getVelocity() / -450);
-      if (Math.abs(skew) > Math.abs(proxy.skew)) {
-        proxy.skew = skew;
-        gsap.to(proxy, { skew: 0, duration: 0.8, ease: 'power3.out', overwrite: true, onUpdate: apply });
-      }
-    }
-  });
-  return () => st.kill();
-});
 
 /* ================================================================
    OFFSCREEN ANIMATION PAUSE — infinite CSS animations (shimmer,
@@ -347,7 +337,7 @@ mm.add("(min-width: 769px)", () => {
 const animIO = new IntersectionObserver(entries => {
   entries.forEach(en => en.target.classList.toggle('anim-off', !en.isIntersecting));
 }, { rootMargin: '120px' });
-document.querySelectorAll('.hero, .marquee-row, .wc-media, .hero-arrow')
+document.querySelectorAll('.hero, .wc-media, .hero-arrow')
   .forEach(el => animIO.observe(el));
 
 // Refresh triggers after logic is set
@@ -395,14 +385,22 @@ gsap.fromTo('#aboutText .w',
 fadeUp('.about-row', '.about-section', 0.25);
 
 /* ── SKILLS ── */
-gsap.from('.skills-header .section-label', {
+gsap.from('.skills-section .section-label', {
   x: -24, opacity: 0, duration: 0.7, ease: 'power3.out',
-  scrollTrigger: { trigger: '.skills-header', start: 'top 88%', toggleActions: 'play none none none' }
+  scrollTrigger: { trigger: '.skills-section', start: 'top 85%', toggleActions: 'play none none none' }
 });
-revealTitle('.skills-section .section-title', '.skills-header', 0.1);
-gsap.from('.marquee-row', {
-  opacity: 0, y: 28, stagger: 0.15, duration: 0.9, ease: 'power3.out',
-  scrollTrigger: { trigger: '.skills-section', start: 'top 80%', toggleActions: 'play none none none' }
+revealTitle('.skills-section .section-title', '.skills-section .section-head', 0.1);
+fadeUp('.skills-section .section-lede', '.skills-section .section-head', 0.2);
+
+/* Category cards rise in sequence, pills follow inside each card */
+gsap.from('.skill-group', {
+  opacity: 0, y: 34, stagger: 0.09, duration: 0.85, ease: 'power3.out',
+  scrollTrigger: { trigger: '.skills-grid', start: 'top 82%', toggleActions: 'play none none none' }
+});
+gsap.from('.skill-pill', {
+  opacity: 0, y: 12, scale: 0.94, duration: 0.5, ease: 'power2.out',
+  stagger: { each: 0.018, from: 'start' },
+  scrollTrigger: { trigger: '.skills-grid', start: 'top 80%', toggleActions: 'play none none none' }
 });
 
 /* ── WORK ── */
