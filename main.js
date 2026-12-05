@@ -140,11 +140,7 @@ document.querySelectorAll('a[data-scroll], a[href^="#"]').forEach(a => {
    ================================================================ */
 const isMob = window.innerWidth <= 768;
 
-gsap.set('#heroPhoto', {
-  opacity: isMob ? 1 : 0,
-  scale: 1,
-  x: '0%',
-});
+gsap.set('#heroPhoto', { opacity: isMob ? 1 : 0 });
 gsap.set('#heroBrandmark', { opacity: 0, y: -20 });
 gsap.set('.hl', { y: '110%' });
 gsap.set('.hl-g', { y: '110%' });
@@ -154,10 +150,9 @@ gsap.set('#heroArrow', { opacity: 0 });
 gsap.set('.hero-tech-chip', { opacity: 0, scale: 0.8, y: 10 });
 
 /* Load: photo + "I'm Rahul." enters, stays — paused, fired by preloader */
-gsap.set('#heroPhoto', { scale: isMob ? 1 : 1.08 });
 const heroTl = gsap.timeline({ paused: true, defaults: { ease: 'power4.out' } });
 heroTl
-  .to('#heroPhoto', { opacity: 1, scale: 1, duration: isMob ? 0 : 1.6 }, 0)
+  .to('#heroPhoto', { opacity: 1, duration: isMob ? 0 : 1.6 }, 0)
   .to('#heroBrandmark', { opacity: 1, y: 0, duration: 0.8 }, 0.25)
   .to('.hl-g', { y: '0%', duration: 0.9 }, 0.45)
   .to('#heroArrow', { opacity: 1, duration: 0.6 }, 1.5)
@@ -270,39 +265,68 @@ gsap.to('#heroSlides', {
   }
 });
 
-// Photo zoom+pan logic
+/* ================================================================
+   HERO PHOTO PAN — horizontal only
+
+   The <img> is sized by its own aspect at height:100%, so it is always
+   wider than the viewport. heroX() returns the translateX that puts the
+   subject where we want him, then clamps it so neither edge can ever
+   come inside the viewport. Pure translate: one composited transform,
+   and zero vertical movement.
+   ================================================================ */
+const HERO_PHOTO = {
+  desktop: { ratio: 5331 / 1500, subject: 0.576, drift: 0.12 },
+  mobile:  { ratio: 1983 / 1568, subject: 0.437, drift: 0.15 },
+};
+
+function heroX(cfg, driftFraction) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const w = Math.max(cfg.ratio * vh, vw);        // rendered element width
+  const want = vw / 2 - cfg.subject * w + driftFraction * vw;
+  // x must stay within [vw - w, 0] or an edge shows
+  return Math.min(0, Math.max(vw - w, want));
+}
+
+// Photo pan logic
 const mm = gsap.matchMedia();
 
 mm.add("(min-width: 769px)", () => {
-  // Desktop: Horizontal pan
-  gsap.fromTo('#heroPhoto',
-    { scale: 1, x: '0%' },
+  const cfg = HERO_PHOTO.desktop;
+  const pan = gsap.fromTo('#heroPhoto',
+    { x: () => heroX(cfg, 0) },
     {
-      scale: 1.12,
-      x: '28%',
+      x: () => heroX(cfg, cfg.drift),
       ease: 'none',
       scrollTrigger: {
         trigger: '#heroOuter',
         start: 'top top',
         end: 'bottom bottom',
-        scrub: 1.6,
+        scrub: 0.8,
+        invalidateOnRefresh: true,
       }
     }
   );
-  // Desktop specific tweaks if any
+  return () => { pan.scrollTrigger && pan.scrollTrigger.kill(); pan.kill(); };
 });
 
 mm.add("(max-width: 768px)", () => {
-  // Mobile: pan via object-position so image always fills screen, no gaps
-  const photo = document.getElementById('heroPhoto');
-  const proxy = { pos: 50 };
-  gsap.fromTo(proxy,
-    { pos: 50 },
-    { pos: 80, ease: 'none',
-      onUpdate: () => { photo.style.objectPosition = proxy.pos + '% center'; },
-      scrollTrigger: { trigger: '#heroOuter', start: 'top top', end: 'bottom bottom', scrub: 0.8 }
+  const cfg = HERO_PHOTO.mobile;
+  const pan = gsap.fromTo('#heroPhoto',
+    { x: () => heroX(cfg, 0) },
+    {
+      x: () => heroX(cfg, cfg.drift),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#heroOuter',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      }
     }
   );
+  return () => { pan.scrollTrigger && pan.scrollTrigger.kill(); pan.kill(); };
 });
 
 // Horizontal work track — desktop only

@@ -136,6 +136,10 @@ body::after {
   opacity: 0.025;
   pointer-events: none;
   z-index: 9999;
+  /* Full-screen fixed overlay. Promoting it to its own layer stops it
+     being repainted together with the content scrolling underneath. */
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 /* ── Preloader ───────────────────────────────────────────────── */
@@ -197,6 +201,7 @@ body::after {
 /* ── Cursor ──────────────────────────────────────────────────── */
 .cursor,
 .cursor-follower {
+  will-change: transform;
   position: fixed;
   left: 0;
   top: 0;
@@ -500,8 +505,9 @@ body::after {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  background: #d1d4d4;
-  /* dull white-grey */
+  /* Sampled from the photo's wall, so the gap the scroll-pan opens
+     on the left is invisible instead of a visible grey band. */
+  background: #e0e0e1;
 }
 
 /* ── Photo: behind slides ─────────────────────────────────────── */
@@ -509,14 +515,27 @@ body::after {
   position: absolute;
   top: 0;
   left: 0;
-  width: 100%;
+  /* Sized by its own aspect at full height, so the element is always
+     WIDER than the viewport. That overhang is what a horizontal
+     translate slides through - no scaling, so nothing ever drifts
+     vertically, and no edge can be exposed.
+     min-width covers the freak case of a viewport wider than 3.55:1,
+     where object-fit takes over instead. */
   height: 100%;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
   object-fit: cover;
-  object-position: right top;
+  /* 78% (not `right`) centres the subject in the viewport.
+     The photo carries ~900px of extra wall on its right so there is
+     room to slide the crop window across. */
+  /* Only consulted in the min-width fallback above */
+  object-position: 50% top;
   z-index: 1;
   border-radius: 0;
   opacity: 0;
   will-change: transform;
+  backface-visibility: hidden;
 }
 
 /* Fade removed — photo shows in original colors */
@@ -2480,8 +2499,10 @@ details[open] .faq-a {
 
   .hero-photo {
     top: 0; left: 0;
-    width: 100%; height: 100vh;
-    max-width: 100%;
+    height: 100vh;
+    width: auto;
+    min-width: 100%;
+    max-width: none;
     object-position: 50% center;
     border-radius: 0;
   }
