@@ -1,0 +1,8 @@
+# https://heyrahul.cloud
+User-agent: *
+Allow: /
+
+# The contact endpoint is not content; keep it out of the index.
+Disallow: /api/
+
+Sitemap: https://heyrahul.cloud/sitemap.xml
