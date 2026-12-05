@@ -7,3 +7,18 @@
 # OS / editor noise
 Thumbs.db
 .DS_Store
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Vercel
+.vercel/
+
+# Stray temp files
+*.tmp.*

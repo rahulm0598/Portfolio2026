@@ -1,0 +1,21 @@
+{
+  "name": "rahul-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Rahul M — Software Engineer portfolio. Static front end plus a Vercel serverless contact endpoint.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev --listen 3000",
+    "start": "vercel dev --listen 3000",
+    "static": "python -m http.server 8000 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.3"
+  },
+  "devDependencies": {
+    "vercel": "^48.0.0"
+  }
+}
