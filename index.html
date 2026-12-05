@@ -287,8 +287,11 @@
   ═══════════════════════════ -->
   <section class="horizontal-section" id="work">
     <div class="work-header">
-      <span class="section-label">Selected Work</span>
-      <h2 class="section-title">Recent Projects</h2>
+      <div class="section-head section-head--flush">
+        <span class="section-label">Selected Work</span>
+        <h2 class="section-title">Recent Projects</h2>
+      </div>
+      <span class="work-hint" aria-hidden="true">Scroll to explore →</span>
     </div>
     <div class="horizontal-track">
 
@@ -302,6 +305,7 @@
             <span class="wc-visit">Visit Site ↗</span>
           </div>
           <div class="wc-info">
+            <span class="wc-kicker">Client · Live</span>
             <h3>Rayzon Exhibition Portfolio</h3>
             <p>Designed and built a portfolio website for an exhibition company showcasing their projects and services.
             </p>
@@ -320,6 +324,7 @@
             <span class="wc-visit">Visit Site ↗</span>
           </div>
           <div class="wc-info">
+            <span class="wc-kicker">Client · Live</span>
             <h3>Divert Media Portfolio</h3>
             <p>Designed and built a sleek portfolio website for a fashion design company, highlighting their creative
               work and brand identity.</p>
@@ -345,6 +350,7 @@
           </div>
         </div>
         <div class="wc-info">
+          <span class="wc-kicker">Personal · AI</span>
           <h3>RAG Chatbot Platform</h3>
           <p>Document-aware AI chatbot using RAG pipeline, Pinecone vector DB, and GPT-4.</p>
           <div class="wc-tags"><span>Python</span><span>Vector DB</span><span>RAG</span></div>
@@ -383,6 +389,7 @@
           </div>
         </div>
         <div class="wc-info">
+          <span class="wc-kicker">Infrastructure</span>
           <h3>DevOps CI/CD Pipeline</h3>
           <p>Kubernetes deployment with GitHub Actions, Docker, Helm charts, auto-scaling on GCP.</p>
           <div class="wc-tags"><span>Kubernetes</span><span>Docker</span><span>CI/CD</span></div>
@@ -423,6 +430,7 @@
           </div>
         </div>
         <div class="wc-info">
+          <span class="wc-kicker">Product</span>
           <h3>Angular Analytics Dashboard</h3>
           <p>Real-time analytics with WebSocket feeds, RabbitMQ event streaming, MongoDB aggregations.</p>
           <div class="wc-tags"><span>Angular</span><span>RabbitMQ</span><span>MongoDB</span></div>
@@ -444,44 +452,47 @@
   ═══════════════════════════ -->
   <section class="testimonials-section" id="testimonials">
     <div class="testimonials-inner">
-      <span class="section-label">Kind Words</span>
+      <div class="section-head">
+        <span class="section-label">Kind Words</span>
+        <h2 class="section-title">What people say</h2>
+      </div>
       <div class="testimonials-grid">
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <blockquote>"Rahul's backend work on our API was outstanding — clean architecture, well-documented, shipped on
-            time."</blockquote>
-          <div class="t-author">
-            <div class="t-avatar av-pink"></div>
+        <figure class="t-card">
+          <div class="t-stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>Rahul's backend work on our API was outstanding — clean architecture, well-documented, shipped on
+            time.</blockquote>
+          <figcaption class="t-author">
+            <div class="t-avatar av-pink">AM</div>
             <div>
               <div class="t-name">Arjun Mehta</div>
               <div class="t-role">Tech Lead, DataFlow Inc.</div>
             </div>
-          </div>
-        </div>
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <blockquote>"The RAG pipeline Rahul built cut our support response time by 60%. Genuinely impressive AI work."
+          </figcaption>
+        </figure>
+        <figure class="t-card">
+          <div class="t-stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>The RAG pipeline Rahul built cut our support response time by 60%. Genuinely impressive AI work.
           </blockquote>
-          <div class="t-author">
-            <div class="t-avatar av-blue"></div>
+          <figcaption class="t-author">
+            <div class="t-avatar av-blue">NS</div>
             <div>
               <div class="t-name">Neha Sharma</div>
               <div class="t-role">Product Manager, Nexora</div>
             </div>
-          </div>
-        </div>
-        <div class="t-card">
-          <div class="t-stars">★★★★★</div>
-          <blockquote>"Solid DevOps engineer — our Kubernetes cluster went from zero to production in two weeks."
+          </figcaption>
+        </figure>
+        <figure class="t-card">
+          <div class="t-stars" aria-label="5 out of 5">★★★★★</div>
+          <blockquote>Solid DevOps engineer — our Kubernetes cluster went from zero to production in two weeks.
           </blockquote>
-          <div class="t-author">
-            <div class="t-avatar av-green"></div>
+          <figcaption class="t-author">
+            <div class="t-avatar av-green">KP</div>
             <div>
               <div class="t-name">Karan Patel</div>
               <div class="t-role">CTO, BuildFast</div>
             </div>
-          </div>
-        </div>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -491,8 +502,10 @@
   ═══════════════════════════ -->
   <section class="faq-section" id="faq">
     <div class="faq-inner">
-      <span class="section-label">FAQ</span>
-      <h2 class="section-title">Common Questions</h2>
+      <div class="section-head">
+        <span class="section-label">FAQ</span>
+        <h2 class="section-title">Common Questions</h2>
+      </div>
       <div class="faq-list">
         <details class="faq-item">
           <summary class="faq-q">What technologies do you specialize in?</summary>
@@ -651,16 +664,20 @@
           </a>
           <a href="https://www.instagram.com/rauleee_e_?igsh=MTZnd2hidGl2eWJ5OQ==" target="_blank" rel="noopener"
             class="fc-link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
             </svg>
             Instagram
           </a>
         </div>
-        <div class="footer-copy-col">
-          <span>© 2026 Rahul.<br>All rights reserved.</span>
-        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-base">
+        <span>© 2026 Rahul M. All rights reserved.</span>
+        <span class="footer-built">Built with vanilla JS, GSAP &amp; too much coffee.</span>
       </div>
 
     </div>
