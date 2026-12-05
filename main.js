@@ -470,19 +470,189 @@ if (chartValEl) {
 }
 
 /* ================================================================
+   CONTACT — reveals
+   ================================================================ */
+gsap.from('.contact-section .section-label', {
+  x: -24, opacity: 0, duration: 0.7, ease: 'power3.out',
+  scrollTrigger: { trigger: '.contact-section', start: 'top 85%', toggleActions: 'play none none none' }
+});
+revealTitle('.contact-title', '.contact-section', 0.08);
+fadeUp('.contact-lede', '.contact-section', 0.3);
+gsap.from('.cc-item', {
+  x: -18, opacity: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out',
+  scrollTrigger: { trigger: '.contact-channels', start: 'top 88%', toggleActions: 'play none none none' }
+});
+gsap.from('.contact-form-wrap', {
+  y: 36, opacity: 0, duration: 0.9, ease: 'power3.out',
+  scrollTrigger: { trigger: '.contact-form-wrap', start: 'top 86%', toggleActions: 'play none none none' }
+});
+
+/* ================================================================
    FOOTER
    ================================================================ */
-const footerBigEl = document.querySelector('.footer-big');
-wrapChars(footerBigEl);
-gsap.from('.footer-big .char', {
-  yPercent: 120, stagger: 0.02, duration: 0.9, ease: 'power4.out',
-  scrollTrigger: { trigger: '.footer', start: 'top 80%', toggleActions: 'play none none none' }
-});
-gsap.from('.footer-btn', {
-  y: 20, opacity: 0, duration: 0.7, delay: 0.25, ease: 'power3.out',
-  scrollTrigger: { trigger: '.footer', start: 'top 85%', toggleActions: 'play none none none' }
-});
-gsap.from('.footer-grid > div', {
+gsap.from('.footer-grid > *', {
   y: 24, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out',
   scrollTrigger: { trigger: '.footer-grid', start: 'top 92%', toggleActions: 'play none none none' }
 });
+
+/* ================================================================
+   CONTACT FORM
+   Posts to the Vercel serverless function at /api/contact.
+   If the site is ever served from a different origin than the API
+   (GitHub Pages, for example), set window.CONTACT_ENDPOINT to the
+   absolute URL before this script loads.
+   ================================================================ */
+(() => {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  const ENDPOINT = window.CONTACT_ENDPOINT || '/api/contact';
+  const MAX_MESSAGE = 4000;
+
+  const submitBtn = document.getElementById('cfSubmit');
+  const statusEl = document.getElementById('cfStatus');
+  const countEl = document.getElementById('cfCount');
+  const messageEl = document.getElementById('cfMessage');
+  const openedAt = Date.now();
+
+  const fields = {
+    name: document.getElementById('cfName'),
+    email: document.getElementById('cfEmail'),
+    subject: document.getElementById('cfSubject'),
+    message: messageEl,
+  };
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+
+  /* ── Error helpers ────────────────────────────────────────── */
+  const wrapperOf = input => input.closest('.cf-field');
+
+  function setError(key, msg) {
+    const input = fields[key];
+    if (!input) return;
+    const wrap = wrapperOf(input);
+    const err = document.getElementById(input.getAttribute('aria-describedby').split(' ')[0]);
+    if (msg) {
+      wrap.classList.add('is-invalid');
+      input.setAttribute('aria-invalid', 'true');
+      if (err) err.textContent = msg;
+    } else {
+      wrap.classList.remove('is-invalid');
+      input.removeAttribute('aria-invalid');
+      if (err) err.textContent = '';
+    }
+  }
+
+  function clearErrors() {
+    Object.keys(fields).forEach(k => setError(k, ''));
+  }
+
+  function setStatus(msg, kind) {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle('is-shown', Boolean(msg));
+    statusEl.classList.toggle('is-ok', kind === 'ok');
+    statusEl.classList.toggle('is-err', kind === 'err');
+  }
+
+  /* ── Client-side validation — mirrors lib/mailer.js ───────── */
+  function validate() {
+    const errors = {};
+    const name = fields.name.value.trim();
+    const email = fields.email.value.trim();
+    const message = fields.message.value.trim();
+
+    if (!name) errors.name = 'Please tell me your name.';
+    else if (name.length > 80) errors.name = 'Name must be under 80 characters.';
+
+    if (!email) errors.email = 'An email is needed so I can reply.';
+    else if (!EMAIL_RE.test(email)) errors.email = 'That email address does not look right.';
+
+    if (!message) errors.message = 'Add a message so I know what this is about.';
+    else if (message.length < 10) errors.message = 'A little more detail, please — at least 10 characters.';
+    else if (message.length > MAX_MESSAGE) errors.message = `Message must be under ${MAX_MESSAGE} characters.`;
+
+    return errors;
+  }
+
+  /* ── Live character count ─────────────────────────────────── */
+  function updateCount() {
+    const n = messageEl.value.length;
+    countEl.textContent = `${n} / ${MAX_MESSAGE}`;
+    countEl.classList.toggle('is-near', n > MAX_MESSAGE * 0.9);
+  }
+  messageEl.addEventListener('input', updateCount);
+  updateCount();
+
+  /* Clear a field's error as soon as the visitor starts fixing it */
+  Object.entries(fields).forEach(([key, input]) => {
+    input.addEventListener('input', () => {
+      if (wrapperOf(input).classList.contains('is-invalid')) setError(key, '');
+    });
+  });
+
+  /* ── Submit ───────────────────────────────────────────────── */
+  let sending = false;
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending) return;
+
+    clearErrors();
+    setStatus('', null);
+
+    const errors = validate();
+    if (Object.keys(errors).length) {
+      Object.entries(errors).forEach(([k, m]) => setError(k, m));
+      const first = fields[Object.keys(errors)[0]];
+      first.focus();
+      setStatus('Please fix the highlighted fields.', 'err');
+      return;
+    }
+
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.classList.add('is-sending');
+    submitBtn.querySelector('.cf-submit-label').textContent = 'Sending';
+    setStatus('', null);
+
+    const payload = {
+      name: fields.name.value.trim(),
+      email: fields.email.value.trim(),
+      subject: fields.subject.value.trim(),
+      message: fields.message.value.trim(),
+      company: document.getElementById('cfCompany').value,
+      elapsed: Date.now() - openedAt,
+    };
+
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      let data = {};
+      try { data = await res.json(); } catch { /* empty or non-JSON body */ }
+
+      if (res.ok && data.ok) {
+        form.reset();
+        updateCount();
+        setStatus('Message sent. I\u2019ll get back to you within a day.', 'ok');
+      } else if (res.status === 422 && data.errors) {
+        Object.entries(data.errors).forEach(([k, m]) => setError(k, m));
+        setStatus('Please fix the highlighted fields.', 'err');
+      } else if (res.status === 429) {
+        setStatus(data.error || 'Too many messages just now. Try again in a few minutes.', 'err');
+      } else {
+        setStatus(data.error || 'Something went wrong. Email me directly at rahulmurali9080@gmail.com.', 'err');
+      }
+    } catch {
+      setStatus('Could not reach the server. Email me directly at rahulmurali9080@gmail.com.', 'err');
+    } finally {
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('is-sending');
+      submitBtn.querySelector('.cf-submit-label').textContent = 'Send message →';
+    }
+  });
+})();

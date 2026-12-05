@@ -150,7 +150,7 @@ body::after {
 }
 
 .section-title,
-.footer-big {
+.contact-title {
   overflow: hidden;
   padding-bottom: 0.15em;
   margin-bottom: -0.15em;
@@ -2494,25 +2494,28 @@ details[open] .faq-a {
   .faq-q { font-size: 15px; padding: 20px 0; }
   .faq-a > p { font-size: 14px; }
 
+  /* ── CONTACT ── */
+  .contact-section { padding: 72px 24px; }
+  .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+  .contact-title { font-size: clamp(34px, 10vw, 52px); }
+  .contact-lede { font-size: 15px; margin-top: 16px; }
+  .contact-channels { margin-top: 32px; }
+  .cc-item { padding: 14px 0; }
+  .cc-value { font-size: 14px; word-break: break-word; }
+
+  .contact-form-wrap { padding: 22px; border-radius: 18px; }
+  .contact-form { gap: 18px; }
+  .cf-row { grid-template-columns: 1fr; gap: 18px; }
+  /* 16px minimum stops iOS Safari zooming the page on focus */
+  .cf-field input,
+  .cf-field textarea { font-size: 16px; padding: 12px 14px; }
+  .cf-field textarea { min-height: 120px; }
+  .cf-field input,
+  .cf-field textarea { cursor: auto; }
+  .cf-submit { width: 100%; cursor: pointer; }
+
   /* ── FOOTER ── */
-  .footer { padding: 56px 24px 40px; }
-
-  .footer-headline {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 28px;
-    margin-bottom: 40px;
-  }
-
-  .footer-big { font-size: clamp(38px, 11vw, 56px); line-height: 1.0; }
-
-  .footer-btn {
-    margin-bottom: 0;
-    background: var(--pink);
-    color: #fff;
-  }
-
-  .footer-divider { margin-bottom: 32px; }
+  .footer { padding: 56px 24px 36px; }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;

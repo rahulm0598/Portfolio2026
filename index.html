@@ -532,32 +532,118 @@
   </section>
 
   <!-- ═══════════════════════════
-       FOOTER
+       CONTACT
   ═══════════════════════════ -->
-  <footer class="footer" id="contact">
-    <div class="footer-inner">
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
 
-      <div class="footer-headline">
-        <p class="footer-big">Let's work<br>together.</p>
-        <a href="mailto:rahulmurali9080@gmail.com" class="btn-hire magnetic footer-btn">Get in Touch →</a>
+      <!-- ── Left: pitch + direct channels ── -->
+      <div class="contact-aside">
+        <span class="section-label">Contact</span>
+        <h2 class="contact-title">Let's work<br>together.</h2>
+        <p class="contact-lede">Got a role, a project, or a problem worth solving? Send it over — I read every message
+          and reply within a day.</p>
+
+        <div class="contact-channels">
+          <a href="mailto:rahulmurali9080@gmail.com" class="cc-item">
+            <span class="cc-label">Email</span>
+            <span class="cc-value">rahulmurali9080@gmail.com</span>
+          </a>
+          <a href="tel:+919061830598" class="cc-item">
+            <span class="cc-label">Phone</span>
+            <span class="cc-value">+91 90618 30598</span>
+          </a>
+          <div class="cc-item cc-item--static">
+            <span class="cc-label">Availability</span>
+            <span class="cc-value cc-value--status"><span class="s-dot"></span>Open to full-time roles</span>
+          </div>
+        </div>
       </div>
 
-      <div class="footer-divider"></div>
+      <!-- ── Right: the form ── -->
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="contactForm" novalidate>
+
+          <div class="cf-row">
+            <div class="cf-field">
+              <label for="cfName">Name <span class="cf-req" aria-hidden="true">*</span></label>
+              <input type="text" id="cfName" name="name" maxlength="80" autocomplete="name" required
+                placeholder="Jane Doe" aria-describedby="cfNameErr">
+              <span class="cf-error" id="cfNameErr" role="alert"></span>
+            </div>
+            <div class="cf-field">
+              <label for="cfEmail">Email <span class="cf-req" aria-hidden="true">*</span></label>
+              <input type="email" id="cfEmail" name="email" maxlength="160" autocomplete="email" required
+                placeholder="jane@company.com" aria-describedby="cfEmailErr">
+              <span class="cf-error" id="cfEmailErr" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="cf-field">
+            <label for="cfSubject">Subject</label>
+            <input type="text" id="cfSubject" name="subject" maxlength="120" placeholder="Full-time role · Freelance project · Something else"
+              aria-describedby="cfSubjectErr">
+            <span class="cf-error" id="cfSubjectErr" role="alert"></span>
+          </div>
+
+          <div class="cf-field">
+            <label for="cfMessage">Message <span class="cf-req" aria-hidden="true">*</span></label>
+            <textarea id="cfMessage" name="message" rows="5" maxlength="4000" required
+              placeholder="Tell me what you're building and what you need from me." aria-describedby="cfMessageErr cfCount"></textarea>
+            <div class="cf-meta">
+              <span class="cf-error" id="cfMessageErr" role="alert"></span>
+              <span class="cf-count" id="cfCount">0 / 4000</span>
+            </div>
+          </div>
+
+          <!-- Honeypot — hidden from humans, irresistible to bots -->
+          <div class="cf-hp" aria-hidden="true">
+            <label for="cfCompany">Company</label>
+            <input type="text" id="cfCompany" name="company" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="cf-submit" id="cfSubmit">
+            <span class="cf-submit-label">Send message →</span>
+            <span class="cf-spinner" aria-hidden="true"></span>
+          </button>
+
+          <p class="cf-status" id="cfStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════
+       FOOTER
+  ═══════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
 
       <div class="footer-grid">
         <div class="footer-brand-col">
           <div class="footer-logo">RaHuL.m</div>
           <p class="footer-tagline">Building scalable systems,<br>one commit at a time.</p>
         </div>
+
+        <nav class="footer-info-col" aria-label="Site">
+          <span class="footer-col-label">Navigate</span>
+          <a href="#about" class="fc-link" data-scroll>About</a>
+          <a href="#work" class="fc-link" data-scroll>Work</a>
+          <a href="#skills" class="fc-link" data-scroll>Skills</a>
+          <a href="#faq" class="fc-link" data-scroll>FAQ</a>
+        </nav>
+
         <div class="footer-info-col">
           <span class="footer-col-label">Contact</span>
           <a href="mailto:rahulmurali9080@gmail.com" class="fc-link">rahulmurali9080@gmail.com</a>
           <a href="tel:+919061830598" class="fc-link">+91 90618 30598</a>
         </div>
+
         <div class="footer-info-col">
           <span class="footer-col-label">Social</span>
           <a href="https://github.com/rahulm0598/Portfolio2026" target="_blank" rel="noopener" class="fc-link">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
             </svg>
